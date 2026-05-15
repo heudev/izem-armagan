@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ─────────────────────────────────────────── */
+:root {
+  --ivory: #faf7f2;
+  --champagne: #f0e6d3;
+  --champagne-dark: #d4bc96;
+  --gold: #b8966e;
+  --gold-light: #d4aa7d;
+  --gold-subtle: rgba(184, 150, 110, 0.15);
+  --espresso: #1e1612;
+  --espresso-mid: #2c2018;
+  --espresso-light: #3d2e22;
+  --blush: #e8d5cc;
+  --charcoal: #2a2520;
+  --charcoal-light: #3a3330;   /* was #4a4440 — darker = more readable */
+  --off-white: #fdf9f5;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Jost', system-ui, sans-serif;
+  --script: 'Dancing Script', cursive;
+}
+
+/* ─── Base Reset ─────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 17px; /* slightly larger base = better readability */
+}
+
+body {
+  font-family: var(--sans);
+  background-color: var(--ivory);
+  color: var(--charcoal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── Paper Grain Texture ────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.35;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--ivory); }
+::-webkit-scrollbar-thumb { background: var(--champagne-dark); border-radius: 2px; }
+
+/* ─── Typography ─────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--espresso);
+}
+
+p {
+  font-family: var(--sans);
+  font-weight: 400; /* was 300 — bumped up for readability */
+  line-height: 1.85;
+  letter-spacing: 0.015em;
+  color: var(--charcoal-light);
+}
+
+/* ─── Selection ──────────────────────────────────────────────── */
+::selection {
+  background: var(--gold-subtle);
+  color: var(--espresso);
+}
+
+/* ─── Champagne Divider ──────────────────────────────────────── */
+.divider {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  margin: 0 auto;
+}
+
+.divider-left {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* ─── Page-level max-width + centering ───────────────────────── */
+.page-container {
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(24px, 5vw, 80px);
+  padding-right: clamp(24px, 5vw, 80px);
+}
+
+/* ─── Gold Button ────────────────────────────────────────────── */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 40px;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.5s ease;
+  text-decoration: none;
+}
+
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: translateX(-101%);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-gold:hover::before { transform: translateX(0); }
+.btn-gold:hover { color: var(--ivory); }
+.btn-gold span { position: relative; z-index: 1; }
+
+/* ─── Ghost Button ───────────────────────────────────────────── */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 40px;
+  background: transparent;
+  border: 1px solid rgba(250, 247, 242, 0.4);
+  color: var(--ivory);
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s ease;
+  text-decoration: none;
+}
+
+.btn-ghost:hover {
+  background: rgba(250, 247, 242, 0.12);
+  border-color: rgba(250, 247, 242, 0.65);
+}
+
+/* ─── Section Labels ─────────────────────────────────────────── */
+.section-label {
+  font-family: var(--sans);
+  font-size: 0.67rem;
+  font-weight: 500;  /* was 400 — slightly bolder for label clarity */
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+}
+
+/* ─── Body text helper ───────────────────────────────────────── */
+.body-text {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--charcoal-light);
+  letter-spacing: 0.01em;
+}
+
+/* ─── Image Hover Zoom ───────────────────────────────────────── */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.img-zoom:hover img {
+  transform: scale(1.07);
+}
+
+/* ─── Card Glow ──────────────────────────────────────────────── */
+.card-glow {
+  transition: box-shadow 0.6s ease, transform 0.6s ease;
+}
+.card-glow:hover {
+  box-shadow: 0 0 40px rgba(184, 150, 110, 0.12), 0 20px 60px rgba(30, 22, 18, 0.08);
+  transform: translateY(-4px);
+}
+
+/* ─── Dark Film Grain ────────────────────────────────────────── */
+.film-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* ─── Modal Overlay ──────────────────────────────────────────── */
+.modal-overlay {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ─── Lazy image placeholder ─────────────────────────────────── */
+.img-placeholder {
+  background: linear-gradient(135deg, var(--champagne) 0%, var(--blush) 100%);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* ─── Signature SVG ──────────────────────────────────────────── */
+.signature-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+}
+
+/* ─── Responsive Helpers ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  .mobile-hidden { display: none !important; }
+  html { font-size: 16px; }
+}
